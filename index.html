@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Campo ao Futuro: Produção com Consciência</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E PALETA DE CORES --- */
+        :root {
+            --primary: #1b4332;       /* Verde escuro floresta */
+            --secondary: #40916c;     /* Verde folha vivo */
+            --accent: #52b788;        /* Verde claro para destaques */
+            --bg-light: #f8f9fa;      /* Off-white para fundos claros */
+            --text-dark: #2d3142;     /* Cinza escuro para leitura confortável */
+            --text-light: #ffffff;    /* Branco */
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        /* --- HEADER / NAVEGAÇÃO --- */
+        header {
+            background-color: var(--text-light);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 160px 0 100px 0;
+            background: linear-gradient(135deg, #e9f5ed 0%, #f8f9fa 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            color: var(--text-dark);
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(27, 67, 50, 0.2);
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* --- PILARES --- */
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pilar-card {
+            background: var(--text-light);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .pilar-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pilar-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* --- TECNOLOGIAS (TABELA RESPONSIVA) --- */
+        .table-wrapper {
+            overflow-x: auto;
+            background: var(--text-light);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 18px 24px;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfdfe;
+        }
+
+        tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        /* --- PRÁTICAS SUSTENTÁVEIS --- */
+        .praticas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pratica-item {
+            background: var(--text-light);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .pratica-item h3 {
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .destaque-box {
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .destaque-box h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- CONTATO / FINAL --- */
+        .footer {
+            background-color: var(--primary);
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        /* --- RESPONSIVIDADE (MOBILE-FIRST ADAPTATIONS) --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                display: none; /* Controlado pelo JS */
+                flex-direction: column;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                width: 100%;
+                background-color: var(--text-light);
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                border: 1px solid #ccc;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                padding: 10px;
+            }
+
+            td {
+                border: none;
+                border-bottom: 1px solid #eee;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+
+            td:before {
+                position: absolute;
+                top: 18px;
+                left: 24px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                font-weight: 600;
+                color: var(--primary);
+                text-align: left;
+            }
+
+            /* Rótulos dinâmicos da tabela em mobile via pseudo-elementos */
+            td:nth-of-type(1):before { content: "Tecnologia"; }
+            td:nth-of-type(2):before { content: "Como Funciona"; }
+            td:nth-of-type(3):before { content: "Benefício Ambiental"; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Campo ao Futuro</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#tecnologias">Tecnologias</a></li>
+                <li><a href="#praticas">Práticas</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Produção com Consciência</h1>
+            <p>O cenário do agronegócio e da agricultura familiar está passando por uma das maiores transformações da sua história. Produzir já não é mais apenas uma questão de volume: trata-se de equilibrar produtividade com a preservação do nosso planeta.</p>
+            <a href="#pilares" class="cta-btn">Conheça o Futuro</a>
+        </div>
+    </section>
+
+    <section class="container" id="pilares">
+        <h2>Os Pilares da Agricultura Consciente</h2>
+        <div class="pilares-grid">
+            <div class="pilar-card">
+                <h3>Sustentabilidade Ambiental</h3>
+                <p>Práticas integradas que protegem o solo de forma contínua, economizam recursos hídricos cruciais e reduzem agressivamente a emissão de gases de efeito estufa.</p>
+            </div>
+            <div class="pilar-card">
+                <h3>Viabilidade Econômica</h3>
+                <p>O produtor precisa de margens seguras de lucro e estabilidade financeira real no mercado para continuar investindo e escalando o uso de tecnologias limpas.</p>
+            </div>
+            <div class="pilar-card">
+                <h3>Responsabilidade Social</h3>
+                <p>Valorização do trabalhador do campo, fixação inteligente e atrativa do jovem no ecossistema rural e garantia de segurança alimentar saudável para toda a sociedade.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="tecnologias">
+        <h2>Tecnologias que Transformam o Campo</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tecnologia</th>
+                        <th>Como Funciona</th>
+                        <th>Benefício Ambiental</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Agricultura de Precisão</strong></td>
+                        <td>Uso de sensores, drones e mapeamento por GPS para analisar a lavoura em tempo real.</td>
+                        <td>Aplicação cirúrgica de insumos e água apenas onde é necessário, evitando qualquer desperdício.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Biotecnologia</strong></td>
+                        <td>Desenvolvimento laboratorial de sementes nativas mais resistentes a pragas e mudanças de clima.</td>
+                        <td>Redução drástica na dependência do uso de defensivos químicos sintéticos agressivos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bioinsumos</strong></td>
+                        <td>Uso estratégico de microrganismos (bactérias e fungos benéficos) para nutrir as plantações.</td>
+                        <td>Regeneração natural da microbiota do solo e menor necessidade de fertilizantes puramente minerais.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="container" id="praticas">
+        <h2>Práticas Sustentáveis em Alta</h2>
+        <div class="praticas-grid">
+            <div class="pratica-item">
+                <h3>ILPF</h3>
+                <p>Sistema que combina a produção de grãos, carne e madeira em uma mesma área. O gado ganha conforto térmico na sombra e as árvores sequestram o carbono atmosférico.</p>
+            </div>
+            <div class="pratica-item">
+                <h3>Plantio Direto</h3>
+                <p>Técnica onde a semente vai direto ao solo sem revirá-lo, usando a palhada protetora da colheita anterior. Evita erosões hídricas e mantém o solo úmido por mais tempo.</p>
+            </div>
+            <div class="pratica-item">
+                <h3>Energia Limpa</h3>
+                <p>Propriedades rurais modernas que utilizam matrizes baseadas em painéis solares modernos e biomassa residual de animais ou culturas para autogeração estável.</p>
+            </div>
+        </div>
+
+        <div class="destaque-box">
+            <h4>O Grande Desafio do Nosso Século</h4>
+            <p>O maior objetivo da produção consciente é o <strong>Desmatamento Zero unido ao aumento de produtividade</strong>. Ou seja: colher e alimentar mais, utilizando estritamente os espaços territoriais já abertos, focando na recuperação de pastagens degradadas.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container" style="padding: 0;">
+            <p style="margin-bottom: 15px; font-size: 1.1rem; font-weight: 400;">O amanhã precisa de cientistas de dados, engenheiros ambientais e agrônomos conscientes.</p>
+            <p>&copy; 2026 Do Campo ao Futuro. Produzir com consciência é a única forma de alimentar o mundo.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gerenciamento do Menu Mobile
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Fecha o menu automaticamente quando o usuário clica em um link (Mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if(navList.classList.contains('active')) {
+                    navList.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
